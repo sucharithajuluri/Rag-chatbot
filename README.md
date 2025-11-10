@@ -45,3 +45,20 @@ Rag-chatbot/
 │
 ├── README.md # Project overview (this file)
 └── .gitignore # Files/folders to ignore in Git
+
+---
+
+## ⚙️ How It Works
+
+1. **User uploads** a PDF, TXT, or JSON document via the frontend.
+2. The **FastAPI backend**:
+   - Extracts and cleans the text
+   - Splits it into smaller chunks
+   - Converts chunks into **vector embeddings** using `MiniLM-L6-v2`
+   - Stores embeddings in **ChromaDB**
+3. When a query is asked:
+   - Retrieves top relevant chunks from ChromaDB
+   - Sends the query + context to **Claude API**
+   - Generates a **context-aware answer**
+4. **Redis** stores chat sessions to make follow-ups faster.
+
